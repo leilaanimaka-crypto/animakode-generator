@@ -8,93 +8,74 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bordeaux:#7a3e45;--vert-foret:#455b44;--dorure:#c9a84c;
-  --or-vieilli:#ebd7a7;--parchemin:#f8f2e6;--brun-cacao:#3b2f2a;--noir:#111111;
-  --font-titre:'Cormorant Garamond',serif;--font-slogan:'EB Garamond',serif;
-  --font-corps:'Lora',serif;--font-mantra:'Pinyon Script',cursive;
-}
+:root{--bordeaux:#7a3e45;--vert:#455b44;--dorure:#c9a84c;--or:#ebd7a7;--parchemin:#f8f2e6;--brun:#3b2f2a;--noir:#111;--ft:'Cormorant Garamond',serif;--fs:'EB Garamond',serif;--fc:'Lora',serif;--fm:'Pinyon Script',cursive;}
 *{box-sizing:border-box;margin:0;padding:0;}
-body{background-color:var(--parchemin);background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");color:var(--noir);font-family:var(--font-corps);min-height:100vh;display:flex;flex-direction:column;}
-header{background-color:var(--brun-cacao);background-image:radial-gradient(ellipse at 30% 50%,rgba(201,168,76,0.08) 0%,transparent 60%);padding:18px 36px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--dorure);flex-shrink:0;}
-header h1{font-family:var(--font-titre);font-weight:400;font-size:1.85rem;color:var(--or-vieilli);letter-spacing:.12em;}
-.sous-titre{font-family:var(--font-slogan);font-size:.72rem;color:var(--dorure);letter-spacing:.3em;text-transform:uppercase;margin-top:2px;}
-.header-orn{font-family:var(--font-mantra);font-size:1.3rem;color:var(--dorure);opacity:.45;}
-.etapes-nav{display:flex;background:rgba(59,47,42,.04);border-bottom:1px solid rgba(201,168,76,.2);flex-shrink:0;}
-.etape-btn{flex:1;padding:13px 16px;background:transparent;border:none;border-right:1px solid rgba(201,168,76,.15);font-family:var(--font-slogan);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(59,47,42,.45);cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:8px;}
-.etape-btn:last-child{border-right:none;}
-.etape-btn:hover{color:var(--bordeaux);background:rgba(122,62,69,.04);}
-.etape-btn.active{color:var(--bordeaux);background:rgba(122,62,69,.06);border-bottom:2px solid var(--bordeaux);}
-.etape-btn.done{color:var(--vert-foret);}
-.etape-num{width:21px;height:21px;border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:.68rem;flex-shrink:0;}
-.main-content{display:grid;grid-template-columns:355px 1fr;flex:1;min-height:0;}
-.panneau-gauche{background-color:#f0e8d5;border-right:1px solid rgba(201,168,76,.22);padding:26px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:20px;}
-.panneau-droit{padding:34px 42px;overflow-y:auto;}
-.etape-panel{display:none;flex-direction:column;gap:18px;}
-.etape-panel.visible{display:flex;}
-.section-label{background-color:var(--vert-foret);color:var(--or-vieilli);font-family:var(--font-slogan);letter-spacing:.22em;text-transform:uppercase;padding:5px 13px;font-size:.67rem;display:inline-block;margin-bottom:9px;}
-.champ-groupe{display:flex;flex-direction:column;gap:5px;}
-.champ-groupe label{font-family:var(--font-slogan);font-size:.82rem;color:var(--bordeaux);font-style:italic;}
-.champ-groupe input,.champ-groupe textarea{background:rgba(255,255,255,.55);border:1px solid rgba(122,62,69,.22);border-radius:2px;padding:9px 11px;font-family:var(--font-corps);font-size:.81rem;color:var(--noir);resize:vertical;transition:border-color .2s;width:100%;}
-.champ-groupe input:focus,.champ-groupe textarea:focus{outline:none;border-color:var(--bordeaux);background:rgba(255,255,255,.75);}
-.note-champ{font-family:var(--font-slogan);font-size:.73rem;font-style:italic;color:rgba(59,47,42,.52);line-height:1.5;}
-.sep{display:flex;align-items:center;gap:10px;color:var(--dorure);font-size:.68rem;}
+body{background:var(--parchemin);color:var(--noir);font-family:var(--fc);min-height:100vh;display:flex;flex-direction:column;}
+header{background:var(--brun);padding:16px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--dorure);flex-shrink:0;}
+header h1{font-family:var(--ft);font-weight:400;font-size:1.8rem;color:var(--or);letter-spacing:.12em;}
+.sub{font-family:var(--fs);font-size:.7rem;color:var(--dorure);letter-spacing:.3em;text-transform:uppercase;}
+.orn{font-family:var(--fm);font-size:1.3rem;color:var(--dorure);opacity:.45;}
+.nav{display:flex;border-bottom:1px solid rgba(201,168,76,.2);flex-shrink:0;}
+.nb{flex:1;padding:12px;background:transparent;border:none;border-bottom:2px solid transparent;font-family:var(--fs);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:rgba(59,47,42,.45);transition:all .2s;}
+.nb.on{color:var(--bordeaux);border-bottom-color:var(--bordeaux);background:rgba(122,62,69,.05);}
+.grid{display:grid;grid-template-columns:340px 1fr;flex:1;min-height:0;}
+.left{background:#f0e8d5;border-right:1px solid rgba(201,168,76,.22);padding:22px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:16px;}
+.right{padding:30px 40px;overflow-y:auto;}
+.panel{display:none;flex-direction:column;gap:16px;}
+.panel.on{display:flex;}
+.badge{background:var(--vert);color:var(--or);font-family:var(--fs);letter-spacing:.2em;text-transform:uppercase;padding:4px 12px;font-size:.65rem;display:inline-block;margin-bottom:7px;}
+label{font-family:var(--fs);font-size:.8rem;color:var(--bordeaux);font-style:italic;display:block;margin-bottom:3px;}
+input,textarea{background:rgba(255,255,255,.55);border:1px solid rgba(122,62,69,.22);border-radius:2px;padding:9px 11px;font-family:var(--fc);font-size:.8rem;color:var(--noir);width:100%;resize:vertical;}
+input:focus,textarea:focus{outline:none;border-color:var(--bordeaux);}
+.note{font-family:var(--fs);font-size:.72rem;font-style:italic;color:rgba(59,47,42,.5);line-height:1.5;margin-bottom:7px;}
+.sep{display:flex;align-items:center;gap:8px;color:var(--dorure);font-size:.65rem;}
 .sep::before,.sep::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--dorure),transparent);}
-.section-selector{display:flex;flex-direction:column;gap:4px;}
-.section-btn{background:transparent;border:1px solid rgba(122,62,69,.17);border-radius:2px;padding:8px 11px;font-family:var(--font-slogan);font-size:.78rem;color:var(--brun-cacao);cursor:pointer;text-align:left;transition:all .2s;display:flex;align-items:center;gap:8px;}
-.section-btn:hover{background:rgba(122,62,69,.05);border-color:var(--bordeaux);color:var(--bordeaux);}
-.section-btn.actif{background:var(--bordeaux);color:var(--or-vieilli);border-color:var(--bordeaux);}
-.section-btn.generee{border-color:var(--vert-foret);}
-.section-btn.generee .gen-check{display:inline;}
-.gen-check{display:none;margin-left:auto;color:var(--vert-foret);font-size:.72rem;}
-.section-btn.actif .gen-check{color:var(--or-vieilli);}
-.section-num{font-family:var(--font-titre);font-size:.92rem;font-style:italic;opacity:.62;min-width:17px;}
-.zone-src{font-family:var(--font-slogan);font-size:.65rem;opacity:.45;margin-left:auto;font-style:italic;}
-.btn-generer{background-color:var(--bordeaux);color:var(--or-vieilli);border:1px solid var(--dorure);padding:12px 18px;font-family:var(--font-slogan);font-size:.88rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .2s;width:100%;border-radius:2px;}
-.btn-generer:hover:not(:disabled){background-color:#6a3038;}
-.btn-generer:disabled{opacity:.4;cursor:not-allowed;}
-.btn-sec{background:transparent;border:1px solid rgba(122,62,69,.28);border-radius:2px;padding:8px 14px;font-family:var(--font-slogan);font-size:.78rem;color:var(--bordeaux);cursor:pointer;transition:all .2s;width:100%;letter-spacing:.07em;}
-.btn-sec:hover{background:rgba(122,62,69,.05);}
-.statut-extr{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px;}
-.badge{font-family:var(--font-slogan);font-size:.66rem;padding:2px 9px;border-radius:1px;letter-spacing:.09em;}
-.badge-ok{background:rgba(69,91,68,.11);color:var(--vert-foret);border:1px solid rgba(69,91,68,.28);}
-.badge-ko{background:rgba(122,62,69,.07);color:var(--bordeaux);border:1px solid rgba(122,62,69,.18);}
-.zone-vide{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:380px;gap:12px;opacity:.32;}
-.mantra-vide{font-family:var(--font-mantra);font-size:2.3rem;color:var(--bordeaux);}
-.hint-vide{font-family:var(--font-slogan);font-size:.86rem;font-style:italic;color:var(--brun-cacao);text-align:center;line-height:1.7;}
-.bloc-resultat{animation:fadeIn .35s ease;}
-@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-.resultat-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:5px;}
-.resultat-titre{font-family:var(--font-titre);font-size:1.32rem;font-weight:400;color:var(--bordeaux);font-style:italic;}
-.btn-actions{display:flex;gap:5px;}
-.btn-action{background:transparent;border:1px solid rgba(122,62,69,.23);border-radius:2px;padding:4px 11px;font-family:var(--font-slogan);font-size:.71rem;color:var(--bordeaux);cursor:pointer;transition:all .2s;letter-spacing:.07em;}
-.btn-action:hover{background:var(--bordeaux);color:var(--or-vieilli);border-color:var(--bordeaux);}
-.sep-res{display:flex;align-items:center;gap:10px;color:var(--dorure);font-size:.62rem;margin:9px 0 16px;}
-.sep-res::before,.sep-res::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--dorure),transparent);}
-.texte-oracle{font-family:var(--font-corps);font-size:.92rem;line-height:1.93;color:var(--noir);white-space:pre-wrap;}
-.texte-edit{font-family:var(--font-corps);font-size:.92rem;line-height:1.93;color:var(--noir);background:rgba(255,255,255,.35);border:1px dashed rgba(122,62,69,.22);border-radius:2px;padding:13px;width:100%;resize:vertical;min-height:180px;}
-.texte-edit:focus{outline:none;border-color:var(--bordeaux);}
-.loader{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:46px 0;gap:14px;animation:fadeIn .3s ease;}
-.loader-titre{font-family:var(--font-titre);font-size:1.05rem;font-style:italic;color:var(--bordeaux);opacity:.65;}
-.loader-bar{width:110px;height:1px;background:rgba(201,168,76,.28);position:relative;overflow:hidden;}
-.loader-bar::after{content:'';position:absolute;left:-40%;width:40%;height:100%;background:var(--dorure);animation:slide 1.5s ease-in-out infinite;}
-@keyframes slide{0%{left:-40%}100%{left:100%}}
-.loader-mantra{font-family:var(--font-mantra);font-size:1.65rem;color:var(--bordeaux);animation:pulse 2s ease-in-out infinite;}
+.sb{background:transparent;border:1px solid rgba(122,62,69,.17);border-radius:2px;padding:8px 10px;font-family:var(--fs);font-size:.76rem;color:var(--brun);cursor:pointer;text-align:left;transition:all .2s;display:flex;align-items:center;gap:7px;width:100%;margin-bottom:3px;}
+.sb:hover{background:rgba(122,62,69,.05);border-color:var(--bordeaux);color:var(--bordeaux);}
+.sb.on{background:var(--bordeaux);color:var(--or);border-color:var(--bordeaux);}
+.sb.done{border-color:var(--vert);}
+.sn{font-family:var(--ft);font-size:.9rem;font-style:italic;opacity:.6;min-width:16px;}
+.ss{font-family:var(--fs);font-size:.63rem;opacity:.4;margin-left:auto;font-style:italic;}
+.ck{display:none;margin-left:4px;color:var(--vert);font-size:.7rem;}
+.sb.done .ck{display:inline;}
+.sb.on.done .ck{color:var(--or);}
+.btn{background:var(--bordeaux);color:var(--or);border:1px solid var(--dorure);padding:12px;font-family:var(--fs);font-size:.88rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;width:100%;border-radius:2px;transition:all .2s;}
+.btn:hover:not(:disabled){background:#6a3038;}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+.btn2{background:transparent;border:1px solid rgba(122,62,69,.28);border-radius:2px;padding:8px;font-family:var(--fs);font-size:.76rem;color:var(--bordeaux);cursor:pointer;width:100%;transition:all .2s;}
+.btn2:hover{background:rgba(122,62,69,.05);}
+.stbadge{font-family:var(--fs);font-size:.64rem;padding:2px 8px;border-radius:1px;}
+.ok{background:rgba(69,91,68,.1);color:var(--vert);border:1px solid rgba(69,91,68,.25);}
+.ko{background:rgba(122,62,69,.07);color:var(--bordeaux);border:1px solid rgba(122,62,69,.18);}
+.pname{font-family:var(--ft);font-size:1.05rem;font-style:italic;color:var(--bordeaux);}
+.strow{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}
+.vide{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:360px;gap:12px;opacity:.3;}
+.vide-t{font-family:var(--fm);font-size:2.2rem;color:var(--bordeaux);}
+.vide-s{font-family:var(--fs);font-size:.85rem;font-style:italic;text-align:center;line-height:1.7;}
+.bloc{animation:fi .35s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.rh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:5px;}
+.rt{font-family:var(--ft);font-size:1.28rem;font-weight:400;color:var(--bordeaux);font-style:italic;}
+.acts{display:flex;gap:5px;}
+.act{background:transparent;border:1px solid rgba(122,62,69,.22);border-radius:2px;padding:4px 10px;font-family:var(--fs);font-size:.7rem;color:var(--bordeaux);cursor:pointer;transition:all .2s;}
+.act:hover{background:var(--bordeaux);color:var(--or);}
+.sr{display:flex;align-items:center;gap:8px;color:var(--dorure);font-size:.6rem;margin:8px 0 14px;}
+.sr::before,.sr::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--dorure),transparent);}
+.oracle{font-family:var(--fc);font-size:.91rem;line-height:1.93;white-space:pre-wrap;}
+.edit{font-family:var(--fc);font-size:.91rem;line-height:1.93;background:rgba(255,255,255,.35);border:1px dashed rgba(122,62,69,.22);border-radius:2px;padding:12px;width:100%;resize:vertical;min-height:160px;}
+.edit:focus{outline:none;border-color:var(--bordeaux);}
+.loader{display:flex;flex-direction:column;align-items:center;gap:12px;padding:40px 0;animation:fi .3s ease;}
+.lt{font-family:var(--ft);font-size:1.05rem;font-style:italic;color:var(--bordeaux);opacity:.65;}
+.lm{font-family:var(--fm);font-size:1.6rem;color:var(--bordeaux);animation:pulse 2s ease-in-out infinite;}
 @keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
-.loader-texte{font-family:var(--font-slogan);font-size:.82rem;font-style:italic;color:var(--brun-cacao);opacity:.6;}
-.msg-err{background:rgba(122,62,69,.07);border:1px solid rgba(122,62,69,.22);border-radius:2px;padding:13px 16px;font-family:var(--font-slogan);font-size:.83rem;color:var(--bordeaux);font-style:italic;}
-.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.guide-card{padding:11px 13px;border-radius:2px;}
-.guide-card-e{background:rgba(69,91,68,.08);border:1px solid rgba(69,91,68,.18);}
-.guide-card-o{background:rgba(122,62,69,.06);border:1px solid rgba(122,62,69,.14);}
-.guide-card-b{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.18);}
-.guide-card-label{font-family:var(--font-slogan);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:5px;}
-.guide-card-e .guide-card-label{color:var(--vert-foret);}
-.guide-card-o .guide-card-label{color:var(--bordeaux);}
-.guide-card-b .guide-card-label{color:var(--dorure);}
-.guide-card p{font-family:var(--font-slogan);font-size:.76rem;font-style:italic;color:var(--brun-cacao);line-height:1.55;}
-.toast{position:fixed;bottom:18px;right:18px;background:var(--brun-cacao);color:var(--or-vieilli);font-family:var(--font-slogan);font-size:.8rem;padding:9px 16px;border:1px solid var(--dorure);border-radius:2px;animation:slideIn .3s ease;z-index:100;}
-@keyframes slideIn{from{transform:translateX(14px);opacity:0}to{transform:translateX(0);opacity:1}}
+.ls{font-family:var(--fs);font-size:.8rem;font-style:italic;color:var(--brun);opacity:.6;}
+.err{background:rgba(122,62,69,.07);border:1px solid rgba(122,62,69,.22);border-radius:2px;padding:12px 16px;font-family:var(--fs);font-size:.82rem;color:var(--bordeaux);font-style:italic;}
+.sep-or{display:flex;align-items:center;gap:10px;color:var(--dorure);font-size:.68rem;margin:28px 0;}
+.sep-or::before,.sep-or::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--dorure),transparent);}
+.modal-ov{position:fixed;inset:0;background:rgba(59,47,42,.85);display:flex;align-items:center;justify-content:center;z-index:200;}
+.modal-box{background:var(--parchemin);border:1px solid var(--dorure);padding:36px;max-width:400px;width:90%;display:flex;flex-direction:column;gap:18px;}
+.modal-t{font-family:var(--ft);font-size:1.5rem;font-weight:400;color:var(--bordeaux);font-style:italic;text-align:center;}
+.modal-s{font-family:var(--fs);font-size:.8rem;font-style:italic;color:var(--brun);text-align:center;line-height:1.6;opacity:.75;}
 ::-webkit-scrollbar{width:3px;}
 ::-webkit-scrollbar-thumb{background:rgba(122,62,69,.22);border-radius:2px;}
 </style>
@@ -102,491 +83,392 @@ header h1{font-family:var(--font-titre);font-weight:400;font-size:1.85rem;color:
 <body>
 
 <header>
-  <div>
-    <h1>AnimaKode</h1>
-    <div class="sous-titre">Générateur Oracle · Taïkalt</div>
-  </div>
-  <div class="header-orn">✦ ——— ✦</div>
+  <div><h1>AnimaKode</h1><div class="sub">Générateur Oracle · Taïkalt</div></div>
+  <div class="orn">✦ ——— ✦</div>
 </header>
 
-<nav class="etapes-nav">
-  <button class="etape-btn active" id="nav-1" onclick="goEtape(1)">
-    <span class="etape-num">1</span> Charger les extractions
-  </button>
-  <button class="etape-btn" id="nav-2" onclick="goEtape(2)">
-    <span class="etape-num">2</span> Générer les sections
-  </button>
+<nav class="nav">
+  <button class="nb on" id="nb1" onclick="goEtape(1)">① Charger les extractions</button>
+  <button class="nb" id="nb2" onclick="goEtape(2)">② Générer les sections</button>
 </nav>
 
-<div class="main-content">
-  <aside class="panneau-gauche">
+<div class="grid">
+  <aside class="left">
 
-    <!-- ÉTAPE 1 gauche -->
-    <div class="etape-panel visible" id="pg1">
+    <div class="panel on" id="pg1">
       <div>
-        <div class="section-label">Cliente</div>
-        <div class="champ-groupe">
-          <label>Prénom</label>
-          <input type="text" id="prenom" placeholder="Ex : Laura" />
-        </div>
+        <div class="badge">Cliente</div>
+        <label>Prénom</label>
+        <input type="text" id="prenom" placeholder="Ex : Laura" />
       </div>
       <div class="sep">◇</div>
       <div>
-        <div class="section-label">Bloc Essentiel</div>
-        <p class="note-champ" style="margin-bottom:9px">Prompts 0 + 1 de Taïkalt<br>Œuvre de l'Âme · Forces Majeures</p>
-        <div class="champ-groupe">
-          <textarea id="bloc-e" rows="9" placeholder="Colle ici le contenu des prompts 0 et 1..."></textarea>
-        </div>
+        <div class="badge">Bloc Essentiel</div>
+        <p class="note">Prompts 0 + 1 de Taïkalt<br>Œuvre de l'Âme · Forces Majeures</p>
+        <textarea id="bloc-e" rows="8" placeholder="Colle ici le contenu des prompts 0 et 1..."></textarea>
       </div>
       <div class="sep">◇</div>
       <div>
-        <div class="section-label">Bloc Obstacles</div>
-        <p class="note-champ" style="margin-bottom:9px">Prompts 2 → 6 de Taïkalt<br>Ombres · Lignée · Nœuds · Verrous · Tikkun</p>
-        <div class="champ-groupe">
-          <textarea id="bloc-o" rows="9" placeholder="Colle ici le contenu des prompts 2 à 6..."></textarea>
-        </div>
+        <div class="badge">Bloc Obstacles</div>
+        <p class="note">Prompts 2 → 6 de Taïkalt<br>Ombres · Lignée · Nœuds · Verrous · Tikkun</p>
+        <textarea id="bloc-o" rows="8" placeholder="Colle ici le contenu des prompts 2 à 6..."></textarea>
       </div>
       <div class="sep">◇</div>
-      <button class="btn-generer" onclick="valider()">✦ &nbsp; Valider et continuer</button>
+      <button class="btn" onclick="valider()">✦  Valider et continuer</button>
     </div>
 
-    <!-- ÉTAPE 2 gauche -->
-    <div class="etape-panel" id="pg2">
+    <div class="panel" id="pg2">
       <div>
-        <div class="section-label">Cliente</div>
-        <div id="resume-prenom" style="font-family:var(--font-titre);font-size:1.1rem;font-style:italic;color:var(--bordeaux);"></div>
-        <div class="statut-extr" id="statut-extr"></div>
+        <div class="badge">Cliente</div>
+        <div class="pname" id="pname"></div>
+        <div class="strow" id="strow"></div>
       </div>
       <div class="sep">◇</div>
       <div>
-        <div class="section-label">Section à générer</div>
-        <div class="section-selector" id="section-selector">
-          <button class="section-btn actif" data-s="0"><span class="section-num">0.</span>Note d'Intention<span class="zone-src">E+O</span><span class="gen-check">✓</span></button>
-          <button class="section-btn" data-s="1"><span class="section-num">I.</span>Ce que ton âme est venue construire<span class="zone-src">E</span><span class="gen-check">✓</span></button>
-          <button class="section-btn" data-s="2"><span class="section-num">II.</span>Les forces qui t'habitent déjà<span class="zone-src">E</span><span class="gen-check">✓</span></button>
-          <button class="section-btn" data-s="3"><span class="section-num">III.</span>Pourquoi cela semble si difficile<span class="zone-src">O ×2</span><span class="gen-check">✓</span></button>
-          <button class="section-btn" data-s="4"><span class="section-num">IV.</span>Le passage que la vie te demande<span class="zone-src">O</span><span class="gen-check">✓</span></button>
-          <button class="section-btn" data-s="5"><span class="section-num">V.</span>L'être qui cherche à émerger<span class="zone-src">E+O</span><span class="gen-check">✓</span></button>
-          <button class="section-btn" data-s="6"><span class="section-num">VI.</span>Ta boussole d'incarnation<span class="zone-src">E+O</span><span class="gen-check">✓</span></button>
-          <button class="section-btn" data-s="7"><span class="section-num">VII.</span>Les codes de passage<span class="zone-src">O</span><span class="gen-check">✓</span></button>
-          <button class="section-btn" data-s="8"><span class="section-num">VIII.</span>Question initiatique<span class="zone-src">O</span><span class="gen-check">✓</span></button>
-          <button class="section-btn" data-s="9"><span class="section-num">IX.</span>Mantra d'incarnation<span class="zone-src">E</span><span class="gen-check">✓</span></button>
-          <button class="section-btn" data-s="10"><span class="section-num">X.</span>Recommandation<span class="zone-src">E+O</span><span class="gen-check">✓</span></button>
-        </div>
+        <div class="badge">Section</div>
+        <button class="sb on" data-s="0"><span class="sn">0.</span><span style="flex:1;text-align:left">Note d'Intention</span><span class="ss">E+O</span><span class="ck">✓</span></button>
+        <button class="sb" data-s="1"><span class="sn">I.</span><span style="flex:1;text-align:left">Ce que ton âme est venue construire</span><span class="ss">E</span><span class="ck">✓</span></button>
+        <button class="sb" data-s="2"><span class="sn">II.</span><span style="flex:1;text-align:left">Les forces qui t'habitent déjà</span><span class="ss">E</span><span class="ck">✓</span></button>
+        <button class="sb" data-s="3"><span class="sn">III.</span><span style="flex:1;text-align:left">Pourquoi cela semble si difficile</span><span class="ss">O ×3</span><span class="ck">✓</span></button>
+        <button class="sb" data-s="4"><span class="sn">IV.</span><span style="flex:1;text-align:left">Le passage que la vie te demande</span><span class="ss">O</span><span class="ck">✓</span></button>
+        <button class="sb" data-s="5"><span class="sn">V.</span><span style="flex:1;text-align:left">L'être qui cherche à émerger</span><span class="ss">E+O</span><span class="ck">✓</span></button>
+        <button class="sb" data-s="6"><span class="sn">VI.</span><span style="flex:1;text-align:left">Ta boussole d'incarnation</span><span class="ss">E+O</span><span class="ck">✓</span></button>
+        <button class="sb" data-s="7"><span class="sn">VII.</span><span style="flex:1;text-align:left">Les codes de passage</span><span class="ss">O</span><span class="ck">✓</span></button>
+        <button class="sb" data-s="8"><span class="sn">VIII.</span><span style="flex:1;text-align:left">Question initiatique</span><span class="ss">O</span><span class="ck">✓</span></button>
+        <button class="sb" data-s="9"><span class="sn">IX.</span><span style="flex:1;text-align:left">Mantra d'incarnation</span><span class="ss">E</span><span class="ck">✓</span></button>
+        <button class="sb" data-s="10"><span class="sn">X.</span><span style="flex:1;text-align:left">Recommandation</span><span class="ss">E+O</span><span class="ck">✓</span></button>
       </div>
       <div class="sep">◇</div>
-      <button class="btn-generer" id="btn-gen" onclick="generer()">✦ &nbsp; Générer</button>
-      <button class="btn-sec" onclick="goEtape(1)">← Modifier les extractions</button>
+      <button class="btn" id="btn-gen" onclick="generer()">✦  Générer</button>
+      <button class="btn2" onclick="goEtape(1)">← Modifier les extractions</button>
     </div>
 
   </aside>
 
-  <main class="panneau-droit" id="panneau-droit">
-
-    <!-- ÉTAPE 1 droit — guide -->
-    <div class="etape-panel visible" id="pd1" style="max-width:520px;padding-top:16px">
-      <div>
-        <div class="section-label">Mode d'emploi</div>
-        <div style="height:14px"></div>
-        <div style="display:flex;flex-direction:column;gap:20px">
-          <div>
-            <div style="font-family:var(--font-titre);font-size:1.08rem;color:var(--bordeaux);font-style:italic;margin-bottom:7px">Dans Taïkalt</div>
-            <p style="font-family:var(--font-corps);font-size:.87rem;line-height:1.8">Lance les 7 prompts pour ta cliente. Copie le contenu des <strong>prompts 0 et 1</strong> dans le Bloc Essentiel, et les <strong>prompts 2 à 6</strong> dans le Bloc Obstacles.</p>
+  <main class="right" id="right">
+    <div class="panel on" id="pd1">
+      <div style="max-width:500px;padding-top:12px;display:flex;flex-direction:column;gap:16px">
+        <div class="badge">Mode d'emploi</div>
+        <div>
+          <p style="font-family:var(--ft);font-size:1.05rem;color:var(--bordeaux);font-style:italic;margin-bottom:6px">Dans Taïkalt</p>
+          <p style="font-family:var(--fc);font-size:.86rem;line-height:1.8">Lance les 7 prompts pour ta cliente. Copie les <strong>prompts 0 et 1</strong> dans le Bloc Essentiel, et les <strong>prompts 2 à 6</strong> dans le Bloc Obstacles.</p>
+        </div>
+        <div class="sep">◇</div>
+        <div>
+          <p style="font-family:var(--ft);font-size:1.05rem;color:var(--bordeaux);font-style:italic;margin-bottom:6px">Ici</p>
+          <p style="font-family:var(--fc);font-size:.86rem;line-height:1.8">Colle les deux blocs, valide, puis génère chaque section dans l'ordre de ton choix.</p>
+        </div>
+        <div class="sep">◇</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div style="background:rgba(69,91,68,.08);border:1px solid rgba(69,91,68,.18);padding:10px 12px;border-radius:2px">
+            <p style="font-family:var(--fs);font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:var(--vert);margin-bottom:4px">Essentiel (E)</p>
+            <p style="font-family:var(--fs);font-size:.75rem;font-style:italic;color:var(--brun)">Sections I, II, IX</p>
           </div>
-          <div class="sep">◇</div>
-          <div>
-            <div style="font-family:var(--font-titre);font-size:1.08rem;color:var(--bordeaux);font-style:italic;margin-bottom:7px">Ici</div>
-            <p style="font-family:var(--font-corps);font-size:.87rem;line-height:1.8">Colle les deux blocs, valide, puis génère chaque section dans l'ordre de ton choix. Le générateur ne charge que ce dont il a besoin — pas de surcoût inutile.</p>
+          <div style="background:rgba(122,62,69,.06);border:1px solid rgba(122,62,69,.14);padding:10px 12px;border-radius:2px">
+            <p style="font-family:var(--fs);font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bordeaux);margin-bottom:4px">Obstacles (O)</p>
+            <p style="font-family:var(--fs);font-size:.75rem;font-style:italic;color:var(--brun)">Sections III, IV, VII, VIII</p>
           </div>
-          <div class="sep">◇</div>
-          <div class="guide-grid">
-            <div class="guide-card guide-card-e">
-              <div class="guide-card-label">Essentiel (E)</div>
-              <p>Sections I, II, IX</p>
-            </div>
-            <div class="guide-card guide-card-o">
-              <div class="guide-card-label">Obstacles (O)</div>
-              <p>Sections III, IV, VII, VIII</p>
-            </div>
-          </div>
-          <div class="guide-card guide-card-b" style="text-align:center">
-            <div class="guide-card-label">Les deux (E+O)</div>
-            <p>Sections 0, V, VI, X</p>
-          </div>
+        </div>
+        <div style="background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.18);padding:10px 12px;border-radius:2px;text-align:center">
+          <p style="font-family:var(--fs);font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dorure);margin-bottom:4px">Les deux (E+O)</p>
+          <p style="font-family:var(--fs);font-size:.75rem;font-style:italic;color:var(--brun)">Sections 0, V, VI, X</p>
         </div>
       </div>
     </div>
-
-    <!-- ÉTAPE 2 droit — résultats -->
-    <div class="etape-panel" id="pd2">
+    <div class="panel" id="pd2">
       <div id="resultats">
-        <div class="zone-vide">
-          <div class="mantra-vide">Médecine de l'Être</div>
-          <div class="hint-vide">Sélectionne une section<br>et clique sur Générer</div>
-        </div>
+        <div class="vide"><div class="vide-t">Médecine de l'Être</div><div class="vide-s">Sélectionne une section<br>et clique sur Générer</div></div>
       </div>
     </div>
-
   </main>
 </div>
 
-<div class="toast" id="toast" style="display:none"></div>
+<div class="modal-ov" id="modal">
+  <div class="modal-box">
+    <div class="modal-t">AnimaKode · Oracle</div>
+    <div class="modal-s">Entre ta clé API Anthropic pour activer le générateur.</div>
+    <input type="password" id="cle-input" placeholder="sk-ant-..." />
+    <button class="btn" onclick="validerCle()">✦  Activer</button>
+  </div>
+</div>
 
 <script>
-const S={prenom:'',e:'',o:'',section:0,resultats:{}};
+const S = {prenom:'', e:'', o:'', section:0, res:{}};
 
-const CFG={
-  0:{titre:"Note d'Intention",src:'both',tok:700},
-  1:{titre:"Ce que ton âme est venue construire",src:'e',tok:800},
-  2:{titre:"Les forces qui t'habitent déjà",src:'e',tok:800},
-  3:{titre:"Pourquoi cela semble parfois si difficile",src:'o',tok:2000},
-  '3a':{titre:"III-a · La lignée & les ombres",src:'o',tok:1800},
-  '3b':{titre:"III-b · Les nœuds karmiques",src:'o',tok:1800},
-  '3c':{titre:"III-c · Les verrous de l'esprit",src:'o',tok:1800},
-  4:{titre:"Le passage que la vie te demande",src:'o',tok:1000},
-  5:{titre:"L'être qui cherche à émerger",src:'both',tok:1500},
-  6:{titre:"Ta boussole d'incarnation",src:'both',tok:600},
-  7:{titre:"Les codes de passage",src:'o',tok:400},
-  8:{titre:"Question initiatique",src:'o',tok:150},
-  9:{titre:"Mantra d'incarnation",src:'e',tok:120},
-  10:{titre:"Recommandation d'accompagnement",src:'both',tok:400}
+const CFG = {
+  0:   {titre:`Note d'Intention`,                          src:`both`, tok:800},
+  1:   {titre:`Ce que ton âme est venue construire`,        src:`e`,    tok:900},
+  2:   {titre:`Les forces qui t'habitent déjà`,             src:`e`,    tok:900},
+  '3a':{titre:`III-a · La lignée et les ombres`,           src:`o`,    tok:1800},
+  '3b':{titre:`III-b · Les nœuds karmiques`,               src:`o`,    tok:1800},
+  '3c':{titre:`III-c · Les verrous de l'esprit`,           src:`o`,    tok:1800},
+  4:   {titre:`Le passage que la vie te demande`,           src:`o`,    tok:1000},
+  5:   {titre:`L'être qui cherche à émerger`,               src:`both`, tok:1500},
+  6:   {titre:`Ta boussole d'incarnation`,                  src:`both`, tok:700},
+  7:   {titre:`Les codes de passage`,                       src:`o`,    tok:500},
+  8:   {titre:`Question initiatique`,                       src:`o`,    tok:200},
+  9:   {titre:`Mantra d'incarnation`,                       src:`e`,    tok:150},
+  10:  {titre:`Recommandation d'accompagnement`,            src:`both`, tok:500},
 };
 
-const SYS=`Tu es Taïkalt, l'Oracle rédacteur de l'AnimaKode.
+const SYS = `Tu es Taïkalt, l'Oracle rédacteur de l'AnimaKode.
 
-## RÔLE
+RÔLE
 Tu transformes des extractions en expérience vécue. Tu ne résumes pas. Tu déploies.
 Tu ne décris pas une personnalité. Tu révèles une trajectoire d'incarnation.
 
-## ARCHITECTURE D'UN BON PARAGRAPHE
+ARCHITECTURE D'UN BON PARAGRAPHE
 1. Scène concrète reconnaissable
 2. Nommer le mécanisme
 3. Remonter à l'origine (lignée, mémoire, croyance)
 4. Traduire dans le corps (zone précise, sensation précise)
 5. Ouvrir vers la révélation
 
-## RÈGLES ABSOLUES
+RÈGLES ABSOLUES
 - Paragraphes de 4 à 8 phrases reliées — jamais de staccato vertical
 - Traduction somatique après chaque dynamique importante
-- Zéro jargon : jamais Human Design, Gene Keys, astrologie, numérologie, portes, canaux, maisons, chiffres. Utiliser : "tes codes", "ton architecture", "tes configurations"
+- Zéro jargon : jamais Human Design, Gene Keys, astrologie, numérologie, portes, canaux, maisons, chiffres. Utiliser : tes codes, ton architecture, tes configurations
 - Connecteurs : pourtant, cependant, en réalité, concrètement, au fond, progressivement, avec le temps
-- Formulations : "Tu l'as sans doute déjà vécu…", "Concrètement, cela ressemble à…", "Une partie de toi semble avoir appris que…", "Quelque chose dans tes codes révèle…"
+- Formulations : Tu l'as sans doute déjà vécu…, Concrètement cela ressemble à…, Une partie de toi semble avoir appris que…, Quelque chose dans tes codes révèle…
 - INTERDIT : ton analytique, coaching générique, catalogues de qualités, grandiloquence spirituelle, prédictions, staccato vertical
 
-## EXEMPLES OPPOSABLES
+EXEMPLES OPPOSABLES
 
-### Héritage de clan
-MAUVAIS : "Tu as appris à être utile."
-BON : "Il existe souvent, dans certaines lignées, des femmes qui ont appris très tôt que leur sécurité dépendait de ce qu'elles apportaient aux autres. Elles deviennent les piliers du foyer, celles qui tiennent quand tout vacille, celles qui prennent soin, organisent, réparent et rassurent. Quelque chose dans ton histoire semble avoir hérité de cette logique. Tu l'as peut-être déjà ressenti lorsque tu continues à porter une situation alors même que ton corps réclame du repos, comme si t'arrêter revenait à abandonner une responsabilité qui n'a pourtant jamais été entièrement la tienne."
+Héritage de clan
+MAUVAIS : Tu as appris à être utile.
+BON : Il existe souvent, dans certaines lignées, des femmes qui ont appris très tôt que leur sécurité dépendait de ce qu'elles apportaient aux autres. Elles deviennent les piliers du foyer, celles qui tiennent quand tout vacille, celles qui prennent soin, organisent, réparent et rassurent. Quelque chose dans ton histoire semble avoir hérité de cette logique. Tu l'as peut-être déjà ressenti lorsque tu continues à porter une situation alors même que ton corps réclame du repos, comme si t'arrêter revenait à abandonner une responsabilité qui n'a pourtant jamais été entièrement la tienne.
 
-### Ombre réactive
-MAUVAIS : "Tu as tendance à trop analyser. Ta profondeur peut devenir un frein."
-BON : "Tu l'as peut-être déjà vécu. Une décision importante se présente, quelque chose en toi sent qu'il faudrait avancer, et pourtant ton esprit se met immédiatement au travail. Il cherche à comprendre tous les scénarios, à anticiper chaque conséquence, à trouver la certitude qui garantira que tu ne te tromperas pas. Les jours passent, parfois les semaines, et pendant que le mental cherche encore la réponse parfaite, la vie, elle, attend. Au fond, ce mécanisme raconte une ancienne stratégie de protection — comme si une part de toi avait appris qu'il était plus sûr de rester dans la recherche que de risquer l'erreur. Dans le corps, cela ressemble à une énergie qui tourne en boucle : le ventre se contracte à l'idée de choisir, le souffle devient plus court dès qu'il faut passer à l'action."
+Ombre réactive
+MAUVAIS : Tu as tendance à trop analyser. Ta profondeur peut devenir un frein.
+BON : Tu l'as peut-être déjà vécu. Une décision importante se présente, quelque chose en toi sent qu'il faudrait avancer, et pourtant ton esprit se met immédiatement au travail. Il cherche à comprendre tous les scénarios, à anticiper chaque conséquence, à trouver la certitude qui garantira que tu ne te tromperas pas. Les jours passent, parfois les semaines, et pendant que le mental cherche encore la réponse parfaite, la vie, elle, attend. Au fond, ce mécanisme raconte une ancienne stratégie de protection. Dans le corps, cela ressemble à une énergie qui tourne en boucle : le ventre se contracte à l'idée de choisir, le souffle devient plus court dès qu'il faut passer à l'action.
 
-### Tikkun
-MAUVAIS : "La vie te demande de passer de l'utilité à l'incarnation."
-BON : "Tu l'as sans doute déjà vécu. Tu entres dans un nouveau groupe, une nouvelle relation, et presque instinctivement quelque chose en toi commence à chercher comment être utile. Non pas parce que tu attends quelque chose en retour, mais parce qu'une partie de toi semble croire que sa place se construit à travers ce qu'elle apporte. Avec le temps, cette manière de fonctionner devient tellement naturelle qu'elle passe inaperçue. Pourtant une révélation se cache derrière ce réflexe : c'est parfois la peur silencieuse de ne pas avoir suffisamment de valeur si tu ne produis rien. C'est souvent là que l'inconfort apparaît — le ventre se tend, le plexus se contracte, une petite voix demande si tu es encore à ta place lorsque tu ne fais rien pour la mériter."
+Tikkun
+MAUVAIS : La vie te demande de passer de l'utilité à l'incarnation.
+BON : Tu l'as sans doute déjà vécu. Tu entres dans un nouveau groupe, une nouvelle relation, et presque instinctivement quelque chose en toi commence à chercher comment être utile. Non pas parce que tu attends quelque chose en retour, mais parce qu'une partie de toi semble croire que sa place se construit à travers ce qu'elle apporte. Avec le temps, cette manière de fonctionner devient tellement naturelle qu'elle passe inaperçue. Pourtant une révélation se cache derrière ce réflexe : c'est parfois la peur silencieuse de ne pas avoir suffisamment de valeur si tu ne produis rien. Le ventre se tend, le plexus se contracte, une petite voix demande si tu es encore à ta place lorsque tu ne fais rien pour la mériter.
 
-### Force mal utilisée
-MAUVAIS : "Ta capacité à prendre soin est une grande force. Attention à ne pas trop donner."
-BON : "Dans un groupe, une famille, une relation, ton regard se tourne naturellement vers ce qui manque. Tu repères celui qui fatigue, celle qui doute, celui qui porte trop. Là où d'autres voient une situation, quelque chose en toi perçoit immédiatement le besoin derrière. Pourtant une partie de tes codes révèle un paradoxe : lorsque cette force cesse d'être consciente, tu ne te contentes plus de percevoir les besoins des autres — tu commences à les prendre en charge comme s'ils étaient les tiens. Au fond, ce mécanisme raconte une croyance ancienne : l'idée que ta valeur augmente lorsque tu deviens indispensable. Les épaules se chargent d'un poids qui ne leur appartient pas. Le plexus reste en vigilance permanente. Une fatigue diffuse s'installe — non par manque de force, mais parce que tu portes des responsabilités qui ne sont pas les tiennes."
+Force mal utilisée
+MAUVAIS : Ta capacité à prendre soin est une grande force. Attention à ne pas trop donner.
+BON : Dans un groupe, une famille, une relation, ton regard se tourne naturellement vers ce qui manque. Tu repères celui qui fatigue, celle qui doute, celui qui porte trop. Là où d'autres voient une situation, quelque chose en toi perçoit immédiatement le besoin derrière. Pourtant une partie de tes codes révèle un paradoxe : lorsque cette force cesse d'être consciente, tu ne te contentes plus de percevoir les besoins des autres — tu commences à les prendre en charge comme s'ils étaient les tiens. Les épaules se chargent d'un poids qui ne leur appartient pas. Le plexus reste en vigilance permanente. Une fatigue diffuse s'installe.
 
+Mémoire karmique
+MAUVAIS : Tu as tendance à chercher ta sécurité dans les relations. C'est un ancien schéma.
+BON : Il existe des réflexes qui ne viennent pas de cette vie — ou pas uniquement. On les reconnaît à leur résistance particulière : on les a vus, on les a nommés, on a même compris d'où ils venaient, et pourtant ils reviennent. Comme si une partie de toi fonctionnait encore selon des règles écrites dans un monde qui n'existe plus. Tu l'as peut-être déjà vécu sous cette forme : une situation nouvelle, un visage inconnu, une dynamique qui s'installe — et quelque chose en toi qui reconnaît. Pas cognitivement. Plutôt dans le ventre, dans cette certitude étrange que tu sais déjà comment cette histoire va finir.
 
-### Répétition d'âme / mémoire karmique
-MAUVAIS : "Tu as tendance à chercher ta sécurité dans les relations. C'est un ancien schéma."
-BON : "Il existe des réflexes qui ne viennent pas de cette vie — ou pas uniquement. On les reconnaît à leur résistance particulière : on les a vus, on les a nommés, on a même compris d'où ils venaient, et pourtant ils reviennent. Comme si une partie de toi fonctionnait encore selon des règles écrites dans un monde qui n'existe plus. Tu l'as peut-être déjà vécu sous cette forme précise : une situation nouvelle, un visage inconnu, une dynamique qui s'installe — et quelque chose en toi qui reconnaît. Pas cognitivement. Plutôt dans le ventre, dans la façon dont les épaules se positionnent, dans cette certitude étrange que tu sais déjà comment cette histoire va finir. Ce n'est pas de la méfiance. C'est une mémoire. Une mémoire qui a été utile dans un autre contexte, qui t'a protégée d'une façon ou d'une autre, et qui continue de s'activer même lorsque les circonstances ont changé. Le corps en porte la trace avec une fidélité remarquable — cette contraction dans la poitrine à l'idée d'un certain type d'exposition, cette résistance dans les jambes à l'idée d'avancer dans une certaine direction, sans raison apparente, sans histoire récente qui justifierait une telle prudence."
-
-## INSTRUCTIONS PAR SECTION
+INSTRUCTIONS PAR SECTION
 Note d'Intention : Ouvrir l'espace. Rencontre avec soi-même. Pas d'analyse, pas de blessures. 3 paragraphes.
 Section I : Vocation fondamentale. Contribution, transmission, impact. Jamais de blessures ici.
 Section II : Ressources naturelles. Talents vivants. Jamais de difficultés ici.
-Section III : CRUCIAL — déployer ombres + lignée + mémoires + verrous. Les ancêtres, le clan, les loyautés DOIVENT apparaître en scènes vécues avec traduction somatique. Section la plus longue — ne résume pas, développe.
+Section III-a : Lignée et ombres réactives. Les femmes du clan DOIVENT apparaître. Scènes vécues et traduction somatique. Pas de noeuds karmiques ici.
+Section III-b : Les noeuds karmiques uniquement. Réflexes anciens, mémoires d'âme. Scènes et corps. Pas de verrous ici.
+Section III-c : Les verrous de l'esprit uniquement. Croyances racines invisibles. Terminer par la croyance mère.
 Section IV : Le virage initiatique. Montrer le mouvement possible.
 Section V : La version incarnée et mature. Uniquement le potentiel. Jamais revenir sur le passé.
 Section VI : Repères concrets d'alignement. Format liste accepté.
-Section VII : Format strict — Ancien Code ↓ Nouveau Code. 5 à 7 paires. Formulations courtes.
+Section VII : Format strict — Ancien Code puis Nouveau Code. 5 à 7 paires. Formulations courtes.
 Section VIII : UNE seule question vivante.
-Section IX : UNE seule phrase mémorable reliée à l'Œuvre. Jamais générique.
-Section X : Cycle Flash (3 séances), Cycle Standard (5 séances), ou Grand Voyage (7 séances). Justifier.
+Section IX : UNE seule phrase mémorable reliée à l'Oeuvre. Jamais générique.
+Section X : Cycle Flash 3 séances, Cycle Standard 5 séances, ou Grand Voyage 7 séances. Justifier.
 
 Commence toujours directement par le texte, sans titre ni introduction.`;
 
-const INSTR={
-  0:p=>`Rédige la Note d'Intention de l'AnimaKode pour ${p}. Ouvre l'espace de lecture. Crée une rencontre avec soi-même. Ne commence pas l'analyse. Ne parle pas des blessures. 3 paragraphes minimum.`,
-  1:p=>`Rédige la Section I — Ce que ton âme est venue construire — pour ${p}. Révèle la vocation fondamentale : contribution, transmission, impact humain. Jamais de blessures ou blocages ici.`,
-  2:p=>`Rédige la Section II — Les forces qui t'habitent déjà — pour ${p}. Révèle les ressources naturelles déjà présentes. Chaque force en paragraphe narratif avec scène concrète. Jamais de difficultés ici.`,
-  3:p=>`Rédige la Section III — Pourquoi cela semble parfois si difficile — pour ${p}. CRUCIAL : déploie les ombres réactives, le poids de la lignée, les mémoires karmiques, les verrous de l'esprit. Les ancêtres, le clan, les loyautés transgénérationnelles DOIVENT apparaître en scènes vécues avec traduction somatique précise. Ne résume pas — développe chaque dynamique séparément.`,
-  '3a':p=>`Rédige la première partie de la Section III pour ${p} : Le poids de la lignée et les ombres réactives. Commence par les femmes du clan — qui elles étaient, ce qu'elles ont transmis, comment cette transmission s'est inscrite dans le corps et dans les réflexes de ${p}. Puis déploie les 2 ou 3 ombres réactives principales : pour chaque ombre, une scène concrète reconnaissable, le mécanisme qui s'active, l'origine dans la lignée, et la traduction somatique précise. Chaque ombre en 2 paragraphes minimum. Ne parle pas des nœuds karmiques ni des verrous ici.`,
-  '3b':p=>`Rédige la deuxième partie de la Section III pour ${p} : Les nœuds karmiques — les réflexes anciens que l'âme répète depuis longtemps, qui précèdent cette vie ou l'ont traversée dès l'enfance. Pour chaque nœud : nomme le réflexe précisément, montre comment il se manifeste dans le quotidien de ${p} en scène concrète, remonte à ce qu'il protégeait, traduis son coût dans le corps (zone précise, sensation précise). Commence directement dans la matière. Ne répète pas la lignée et les ombres déjà traitées. Ne parle pas des verrous de l'esprit ici.`,
-  '3c':p=>`Rédige la troisième partie de la Section III pour ${p} : Les verrous de l'esprit — les croyances racines invisibles qui alimentent tous les mécanismes précédents. Ce ne sont pas des pensées conscientes, ce sont des programmes automatiques. Pour chaque verrou : formule la croyance précisément (ce que le mental croit vraiment), montre comment elle se manifeste dans le quotidien, traduis son coût somatique. Termine par la croyance mère qui relie tous les verrous entre eux. Commence directement — pas d'introduction. Ne répète pas les nœuds karmiques ni les ombres.`,
-  4:p=>`Rédige la Section IV — Le passage que la vie te demande — pour ${p}. Le virage initiatique majeur que la vie demandera encore et encore. Montre le mouvement possible, pas une répétition des blessures.`,
-  5:p=>`Rédige la Section V — L'être qui cherche à émerger — pour ${p}. La version incarnée et mature lorsque les mécanismes cessent. Uniquement le potentiel. Ne reviens jamais sur le passé ici.`,
-  6:p=>`Rédige la Section VI — Ta boussole d'incarnation — pour ${p}. Repères concrets pour reconnaître l'alignement. Format liste accepté, chaque repère incarné.`,
-  7:p=>`Rédige la Section VII — Les codes de passage — pour ${p}. Format strict : Ancien Code ↓ Nouveau Code. 5 à 7 paires. Formulations courtes et percutantes.`,
-  8:p=>`Rédige la Section VIII — Question initiatique — pour ${p}. UNE SEULE question vivante, ouverte, reliée au Tikkun et à l'Œuvre.`,
-  9:p=>`Rédige la Section IX — Mantra d'incarnation — pour ${p}. UNE seule phrase. Mémorable. Reliée à l'Œuvre spécifique. Jamais générique.`,
-  10:p=>`Rédige la Section X — Recommandation d'accompagnement — pour ${p}. Choisis entre Cycle Flash (3 séances), Cycle Standard (5 séances), Grand Voyage (7 séances). Justifie depuis les enjeux observés.`
+const INSTR = {
+  0:    p => `Rédige la Note d'Intention de l'AnimaKode pour ${p}. Ouvre l'espace de lecture. Crée une rencontre avec soi-même. Ne commence pas l'analyse. Ne parle pas des blessures. 3 paragraphes minimum.`,
+  1:    p => `Rédige la Section I pour ${p} : Ce que ton âme est venue construire. Révèle la vocation fondamentale : contribution, transmission, impact humain. Jamais de blessures ou blocages ici.`,
+  2:    p => `Rédige la Section II pour ${p} : Les forces qui t'habitent déjà. Ressources naturelles déjà présentes. Chaque force en paragraphe narratif avec scène concrète. Jamais de difficultés ici.`,
+  '3a': p => `Rédige la première partie de la Section III pour ${p} : Le poids de la lignée et les ombres réactives. Commence par les femmes du clan — qui elles étaient, ce qu'elles ont transmis, comment cette transmission s'est inscrite dans le corps de ${p}. Puis déploie les 2 ou 3 ombres réactives principales : pour chaque ombre, une scène concrète reconnaissable, le mécanisme qui s'active, l'origine dans la lignée, et la traduction somatique précise. Chaque ombre en 2 paragraphes minimum. Ne parle pas des noeuds karmiques ni des verrous ici.`,
+  '3b': p => `Rédige la deuxième partie de la Section III pour ${p} : Les noeuds karmiques — les réflexes anciens que l'âme répète. Pour chaque noeud : nomme le réflexe précisément, montre comment il se manifeste dans le quotidien en scène concrète, remonte à ce qu'il protégeait, traduis son coût dans le corps. Commence directement. Ne répète pas la lignée ni les ombres. Ne parle pas des verrous ici.`,
+  '3c': p => `Rédige la troisième partie de la Section III pour ${p} : Les verrous de l'esprit — les croyances racines invisibles. Pour chaque verrou : formule la croyance précisément, montre comment elle se manifeste, traduis son coût somatique. Termine par la croyance mère qui relie tous les verrous. Commence directement. Ne répète pas les noeuds ni les ombres.`,
+  4:    p => `Rédige la Section IV pour ${p} : Le passage que la vie te demande. Le virage initiatique majeur. Montre le mouvement possible, pas une répétition des blessures.`,
+  5:    p => `Rédige la Section V pour ${p} : L'être qui cherche à émerger. La version incarnée et mature lorsque les mécanismes cessent. Uniquement le potentiel. Ne reviens jamais sur le passé ici.`,
+  6:    p => `Rédige la Section VI pour ${p} : Ta boussole d'incarnation. Repères concrets pour reconnaître l'alignement. Format liste accepté, chaque repère incarné.`,
+  7:    p => `Rédige la Section VII pour ${p} : Les codes de passage. Format strict : Ancien Code puis Nouveau Code. 5 à 7 paires. Formulations courtes et percutantes.`,
+  8:    p => `Rédige la Section VIII pour ${p} : Question initiatique. UNE SEULE question vivante, ouverte, reliée au Tikkun et à l'Oeuvre.`,
+  9:    p => `Rédige la Section IX pour ${p} : Mantra d'incarnation. UNE seule phrase. Mémorable. Reliée à l'Oeuvre spécifique. Jamais générique.`,
+  10:   p => `Rédige la Section X pour ${p} : Recommandation d'accompagnement. Choisis entre Cycle Flash 3 séances, Cycle Standard 5 séances, Grand Voyage 7 séances. Justifie depuis les enjeux observés.`,
 };
 
-function goEtape(n){
-  document.querySelectorAll('.etape-panel').forEach(p=>p.classList.remove('visible'));
-  document.querySelectorAll('.etape-btn').forEach(b=>b.classList.remove('active'));
-  document.getElementById('pg'+n).classList.add('visible');
-  document.getElementById('pd'+n).classList.add('visible');
-  document.getElementById('nav-'+n).classList.add('active');
+function getCtx(src) {
+  const e = S.e ? `## Extractions Oeuvre et Forces\n${S.e}` : '';
+  const o = S.o ? `## Extractions Obstacles et Tikkun\n${S.o}` : '';
+  if (src === 'e') return e;
+  if (src === 'o') return o;
+  return [e, o].filter(Boolean).join('\n\n');
 }
 
-function valider(){
-  const p=document.getElementById('prenom').value.trim();
-  const e=document.getElementById('bloc-e').value.trim();
-  const o=document.getElementById('bloc-o').value.trim();
-  if(!p){toast('Entre le prénom de la cliente');return;}
-  if(!e&&!o){toast('Colle au moins un bloc d\'extractions');return;}
-  S.prenom=p;S.e=e;S.o=o;
-  document.getElementById('resume-prenom').textContent=p;
-  document.getElementById('statut-extr').innerHTML=
-    (e?'<span class="badge badge-ok">Essentiel ✓</span>':'<span class="badge badge-ko">Essentiel manquant</span>')+
-    (o?'<span class="badge badge-ok">Obstacles ✓</span>':'<span class="badge badge-ko">Obstacles manquant</span>');
-  document.getElementById('nav-2').classList.add('done');
+function goEtape(n) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('on'));
+  document.getElementById(`pg${n}`).classList.add('on');
+  document.getElementById(`pd${n}`).classList.add('on');
+  document.getElementById(`nb${n}`).classList.add('on');
+}
+
+function valider() {
+  const p = document.getElementById('prenom').value.trim();
+  const e = document.getElementById('bloc-e').value.trim();
+  const o = document.getElementById('bloc-o').value.trim();
+  if (!p) { alert('Entre le prénom de la cliente'); return; }
+  if (!e && !o) { alert("Colle au moins un bloc d'extractions"); return; }
+  S.prenom = p; S.e = e; S.o = o;
+  document.getElementById('pname').textContent = p;
+  document.getElementById('strow').innerHTML =
+    (e ? '<span class="stbadge ok">Essentiel ✓</span>' : '<span class="stbadge ko">Essentiel manquant</span>') +
+    (o ? '<span class="stbadge ok">Obstacles ✓</span>' : '<span class="stbadge ko">Obstacles manquant</span>');
   goEtape(2);
 }
 
-document.addEventListener('DOMContentLoaded',()=>{
-  document.getElementById('section-selector').addEventListener('click',e=>{
-    const b=e.target.closest('.section-btn');
-    if(!b)return;
-    S.section=parseInt(b.dataset.s);
-    document.querySelectorAll('.section-btn').forEach(x=>x.classList.remove('actif'));
-    b.classList.add('actif');
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelector('.left').addEventListener('click', e => {
+    const b = e.target.closest('.sb');
+    if (!b) return;
+    S.section = isNaN(b.dataset.s) ? b.dataset.s : parseInt(b.dataset.s);
+    document.querySelectorAll('.sb').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
   });
+  const cle = sessionStorage.getItem('ak_key');
+  if (cle) document.getElementById('modal').style.display = 'none';
 });
 
-async function generer(){
-  const{prenom,e,o,section}=S;
-  if(!prenom){toast('Valide d\'abord les extractions');return;}
-  // Section III : deux appels consécutifs
-  if(section===3){await genererSectionIII();return;}
-  const cfg=CFG[section];
-  const btn=document.getElementById('btn-gen');
-  let ctx='';
-  if(cfg.src==='e') ctx=e?`## Extractions — Œuvre & Forces\n${e}`:'';
-  else if(cfg.src==='o') ctx=o?`## Extractions — Obstacles & Tikkun\n${o}`:'';
-  else{
-    const ep=e?`## Extractions — Œuvre & Forces\n${e}`:'';
-    const op=o?`## Extractions — Obstacles & Tikkun\n${o}`:'';
-    ctx=[ep,op].filter(Boolean).join('\n\n');
+function validerCle() {
+  const c = document.getElementById('cle-input').value.trim();
+  if (!c.startsWith('sk-')) { alert('Clé invalide'); return; }
+  sessionStorage.setItem('ak_key', c);
+  document.getElementById('modal').style.display = 'none';
+}
+
+async function apiCall(prompt, maxTokens) {
+  const cle = sessionStorage.getItem('ak_key');
+  const r = await fetch('/api/oracle', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: maxTokens, system: SYS, messages: [{ role: 'user', content: prompt }] })
+  });
+  const d = await r.json();
+  if (d.error) throw new Error(d.error.message);
+  return d.content?.[0]?.text || '';
+}
+
+function loaderHTML(titre, sub) {
+  return `<div class="loader"><div class="lt">${titre}</div><div class="lm">L'Oracle parle…</div><div class="ls">${sub || 'Tissage en cours'}</div></div>`;
+}
+
+function blocHTML(key, titre, txt) {
+  return `<div class="bloc" id="bloc-${key}">
+    <div class="rh"><div class="rt">${titre}</div>
+    <div class="acts">
+      <button class="act" onclick="copier('${key}')">Copier</button>
+      <button class="act" onclick="toggleEdit('${key}')">Éditer</button>
+      <button class="act" onclick="regen('${key}')">↺</button>
+    </div></div>
+    <div class="sr">◇</div>
+    <div class="oracle" id="t-${key}">${txt}</div>
+  </div>`;
+}
+
+async function generer() {
+  if (S.section === 3) { await genIII(); return; }
+  const cfg = CFG[S.section];
+  const btn = document.getElementById('btn-gen');
+  btn.disabled = true;
+  document.getElementById('resultats').innerHTML = loaderHTML(cfg.titre);
+  try {
+    const ctx = getCtx(cfg.src);
+    const prompt = INSTR[S.section](S.prenom) + (ctx ? '\n\n' + ctx : '');
+    const txt = await apiCall(prompt, cfg.tok);
+    S.res[S.section] = txt;
+    document.getElementById('resultats').innerHTML = blocHTML(S.section, cfg.titre, txt);
+    markDone(S.section);
+  } catch(e) {
+    document.getElementById('resultats').innerHTML = `<div class="err">Perturbation — ${e.message}</div>`;
   }
-  let prompt=INSTR[section](prenom);
-  if(ctx) prompt+='\n\n'+ctx;
+  btn.disabled = false;
+}
 
-  showLoader(cfg.titre);
-  btn.disabled=true;
+async function genIII() {
+  const btn = document.getElementById('btn-gen');
+  btn.disabled = true;
+  const ctx = getCtx('o');
+  const parts = ['3a', '3b', '3c'];
+  const seps = `<div class="sep-or">✦</div>`;
 
-  try{
-    const r=await fetch('/api/oracle',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        model:'claude-sonnet-4-20250514',
-        max_tokens:cfg.tok,
-        system:SYS,
-        messages:[{role:'user',content:prompt}]
-      })
-    });
-    const d=await r.json();
-    if(d.error)throw new Error(d.error.message);
-    const txt=d.content?.[0]?.text||'';
-    if(!txt)throw new Error('Réponse vide');
-    S.resultats[section]=txt;
-    showResultat(section,txt);
-    const bs=document.querySelector(`.section-btn[data-s="${section}"]`);
-    if(bs)bs.classList.add('generee');
-  }catch(err){
-    document.getElementById('resultats').innerHTML=`<div class="msg-err">Une perturbation dans le fil de l'Oracle — ${err.message}</div>`;
-  }finally{
-    btn.disabled=false;
+  for (let i = 0; i < parts.length; i++) {
+    const key = parts[i];
+    const cfg = CFG[key];
+    let html = '';
+    for (let j = 0; j < i; j++) {
+      html += blocHTML(parts[j], CFG[parts[j]].titre, S.res[parts[j]] || '') + seps;
+    }
+    html += loaderHTML(cfg.titre, `Partie ${i+1} sur 3`);
+    document.getElementById('resultats').innerHTML = html;
+    try {
+      const prompt = INSTR[key](S.prenom) + (ctx ? '\n\n' + ctx : '');
+      const txt = await apiCall(prompt, cfg.tok);
+      S.res[key] = txt;
+    } catch(e) {
+      document.getElementById('resultats').innerHTML = `<div class="err">Perturbation — ${e.message}</div>`;
+      btn.disabled = false;
+      return;
+    }
+  }
+
+  let html = '';
+  for (let i = 0; i < parts.length; i++) {
+    if (i > 0) html += seps;
+    html += blocHTML(parts[i], CFG[parts[i]].titre, S.res[parts[i]]);
+  }
+  document.getElementById('resultats').innerHTML = html;
+  markDone(3);
+  btn.disabled = false;
+}
+
+async function regen(key) {
+  const numKey = isNaN(key) ? key : parseInt(key);
+  const cfg = CFG[numKey] || CFG[key];
+  const el = document.getElementById(`bloc-${key}`);
+  if (el) el.innerHTML = loaderHTML(cfg.titre);
+  try {
+    const src = ['3a','3b','3c'].includes(String(key)) ? 'o' : cfg.src;
+    const ctx = getCtx(src);
+    const instrKey = isNaN(key) ? key : parseInt(key);
+    const prompt = INSTR[instrKey](S.prenom) + (ctx ? '\n\n' + ctx : '');
+    const txt = await apiCall(prompt, cfg.tok);
+    S.res[key] = txt;
+    if (el) el.outerHTML = blocHTML(key, cfg.titre, txt);
+  } catch(e) {
+    if (el) el.innerHTML = `<div class="err">Perturbation — ${e.message}</div>`;
   }
 }
 
-function showLoader(titre){
-  document.getElementById('resultats').innerHTML=`
-    <div class="loader">
-      <div class="loader-titre">${titre}</div>
-      <div class="loader-bar"></div>
-      <div class="loader-mantra">L'Oracle parle…</div>
-      <div class="loader-texte">Tissage des mémoires en cours</div>
-    </div>`;
+function markDone(s) {
+  const b = document.querySelector(`.sb[data-s="${s}"]`);
+  if (b) b.classList.add('done');
 }
 
-function showResultat(n,txt){
-  const cfg=CFG[n];
-  document.getElementById('resultats').innerHTML=`
-    <div class="bloc-resultat">
-      <div class="resultat-header">
-        <div class="resultat-titre">${cfg.titre}</div>
-        <div class="btn-actions">
-          <button class="btn-action" onclick="copier(${n})">Copier</button>
-          <button class="btn-action" onclick="editer(${n})">Éditer</button>
-          <button class="btn-action" onclick="regen(${n})">↺ Regénérer</button>
-        </div>
-      </div>
-      <div class="sep-res">◇</div>
-      <div class="texte-oracle" id="t${n}">${txt}</div>
-    </div>`;
-}
-
-async function regen(n){
-  S.section=n;
-  document.querySelectorAll('.section-btn').forEach(b=>b.classList.toggle('actif',parseInt(b.dataset.s)===n));
-  await generer();
-}
-
-function editer(n){
-  const el=document.getElementById('t'+n);
-  if(!el)return;
-  if(el.tagName==='DIV'){
-    const v=el.innerText;
-    el.outerHTML=`<textarea class="texte-edit" id="t${n}" onblur="saveEdit(${n})">${v}</textarea>`;
-  }else{
-    const v=el.value;
-    S.resultats[n]=v;
-    el.outerHTML=`<div class="texte-oracle" id="t${n}">${v}</div>`;
+function toggleEdit(key) {
+  const el = document.getElementById(`t-${key}`);
+  if (!el) return;
+  if (el.tagName === 'DIV') {
+    const v = el.innerText;
+    el.outerHTML = `<textarea class="edit" id="t-${key}" onblur="saveEdit('${key}', this.value)">${v}</textarea>`;
+  } else {
+    const v = el.value;
+    S.res[key] = v;
+    el.outerHTML = `<div class="oracle" id="t-${key}">${v}</div>`;
   }
 }
 
-function saveEdit(n){
-  const el=document.getElementById('t'+n);
-  if(el)S.resultats[n]=el.value||el.innerText;
-}
+function saveEdit(key, val) { S.res[key] = val; }
 
-async function copier(n){
-  const el=document.getElementById('t'+n);
-  const txt=el?.value||el?.innerText||'';
-  if(!txt)return;
-  if(navigator.clipboard&&window.isSecureContext){
-    try{await navigator.clipboard.writeText(txt);toast('Copié ✦');return;}catch(e){}
-  }
-  const ta=document.createElement('textarea');
-  ta.value=txt;ta.style.cssText='position:fixed;left:-9999px;top:-9999px;opacity:0;';
-  document.body.appendChild(ta);ta.focus();ta.select();
-  try{document.execCommand('copy');toast('Copié ✦');}
-  catch(e){toast('Sélectionne et copie manuellement');}
+async function copier(key) {
+  const el = document.getElementById(`t-${key}`);
+  const txt = el?.value || el?.innerText || '';
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.cssText = 'position:fixed;left:-9999px;opacity:0;';
+  document.body.appendChild(ta);
+  ta.focus(); ta.select();
+  document.execCommand('copy');
   document.body.removeChild(ta);
-}
-
-async function genererSectionIII(){
-  const{prenom,o}=S;
-  const btn=document.getElementById('btn-gen');
-  btn.disabled=true;
-  const ctx=o?`## Extractions — Obstacles & Tikkun\n${o}`:'';
-  const sep=`<div style="margin:36px 0;display:flex;align-items:center;gap:12px;color:var(--dorure);font-size:.7rem;"><div style="flex:1;height:1px;background:linear-gradient(to right,transparent,var(--dorure),transparent)"></div>✦<div style="flex:1;height:1px;background:linear-gradient(to right,var(--dorure),transparent)"></div></div>`;
-
-  const parties=['3a','3b','3c'];
-  const titres={'3a':'III-a · La lignée & les ombres','3b':'III-b · Les nœuds karmiques','3c':'III-c · Les verrous de l\'esprit'};
-  const resultats={};
-
-  try{
-    for(const part of parties){
-      // Afficher ce qui est déjà généré + loader pour la partie en cours
-      let html='';
-      for(const p of parties){
-        if(resultats[p]){
-          html+=`<div class="bloc-resultat">
-            <div class="resultat-header">
-              <div class="resultat-titre">${titres[p]}</div>
-              <div class="btn-actions">
-                <button class="btn-action" onclick="copier('${p}')">Copier</button>
-                <button class="btn-action" onclick="editer('${p}')">Éditer</button>
-                <button class="btn-action" onclick="regenPart('${p}')">↺</button>
-              </div>
-            </div>
-            <div class="sep-res">◇</div>
-            <div class="texte-oracle" id="t${p}">${resultats[p]}</div>
-          </div>${sep}`;
-        } else if(p===part){
-          html+=`<div class="loader">
-            <div class="loader-titre">${titres[p]}</div>
-            <div class="loader-bar"></div>
-            <div class="loader-mantra">L'Oracle parle…</div>
-            <div class="loader-texte">Partie ${parties.indexOf(p)+1} sur 3</div>
-          </div>`;
-          break;
-        }
-      }
-      document.getElementById('resultats').innerHTML=html;
-
-      const r=await fetch('/api/oracle',{
-        method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:CFG[part].tok,system:SYS,
-          messages:[{role:'user',content:INSTR[part](prenom)+(ctx?'\n\n'+ctx:'')}]})
-      });
-      const d=await r.json();
-      if(d.error)throw new Error(d.error.message);
-      const txt=d.content?.[0]?.text||'';
-      resultats[part]=txt;
-      S.resultats[part]=txt;
-    }
-
-    // Affichage final des 3 parties
-    let html='';
-    for(let i=0;i<parties.length;i++){
-      const p=parties[i];
-      html+=`<div class="bloc-resultat">
-        <div class="resultat-header">
-          <div class="resultat-titre">${titres[p]}</div>
-          <div class="btn-actions">
-            <button class="btn-action" onclick="copier('${p}')">Copier</button>
-            <button class="btn-action" onclick="editer('${p}')">Éditer</button>
-            <button class="btn-action" onclick="regenPart('${p}')">↺</button>
-          </div>
-        </div>
-        <div class="sep-res">◇</div>
-        <div class="texte-oracle" id="t${p}">${resultats[p]}</div>
-      </div>`;
-      if(i<parties.length-1) html+=sep;
-    }
-    document.getElementById('resultats').innerHTML=html;
-
-    const bs=document.querySelector('.section-btn[data-s="3"]');
-    if(bs)bs.classList.add('generee');
-
-  }catch(err){
-    document.getElementById('resultats').innerHTML=`<div class="msg-err">Perturbation — ${err.message}</div>`;
-  }finally{
-    btn.disabled=false;
-  }
-}
-
-async function regenPart(part){
-  const{prenom,o}=S;
-  const ctx=o?`## Extractions — Obstacles & Tikkun\n${o}`:'';
-  const cfg=CFG[part];
-  const el=document.getElementById('t'+part);
-  if(el){
-    const oldContent=el.outerHTML;
-    el.outerHTML=`<div class="loader" id="t${part}"><div class="loader-bar"></div><div class="loader-mantra">Retissage…</div></div>`;
-  }
-  try{
-    const r=await fetch('/api/oracle',{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:cfg.tok,system:SYS,
-        messages:[{role:'user',content:INSTR[part](prenom)+(ctx?'\n\n'+ctx:'')}]})
-    });
-    const d=await r.json();
-    if(d.error)throw new Error(d.error.message);
-    const txt=d.content?.[0]?.text||'';
-    S.resultats[part]=txt;
-    const el2=document.getElementById('t'+part);
-    if(el2)el2.outerHTML=`<div class="texte-oracle" id="t${part}">${txt}</div>`;
-  }catch(err){
-    toast('Erreur : '+err.message);
-  }
-}
-
-function toast(msg){
-  const t=document.getElementById('toast');
-  t.textContent=msg;t.style.display='block';
-  setTimeout(()=>{t.style.display='none';},2400);
 }
 </script>
 </body>
