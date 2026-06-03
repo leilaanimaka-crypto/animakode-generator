@@ -69,15 +69,12 @@ input:focus,textarea:focus{outline:none;border-color:var(--bordeaux);}
 .lm{font-family:var(--fm);font-size:1.6rem;color:var(--bordeaux);animation:pulse 2s ease-in-out infinite;}
 @keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
 .ls{font-family:var(--fs);font-size:.8rem;font-style:italic;color:var(--brun);opacity:.6;}
-.err{background:rgba(122,62,69,.07);border:1px solid rgba(122,62,69,.22);border-radius:2px;padding:12px 16px;font-family:var(--fs);font-size:.82rem;color:var(--bordeaux);font-style:italic;}
+.err{background:rgba(122,62,69,.07);border:1px solid rgba(122,62,69,.22);border-radius:2px;padding:12px 16px;font-family:var(--fs);font-size:.82rem;color:var(--bordeaux);font-style:italic;white-space:pre-wrap;}
 .sep-or{display:flex;align-items:center;gap:10px;color:var(--dorure);font-size:.68rem;margin:28px 0;}
 .sep-or::before,.sep-or::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--dorure),transparent);}
-.modal-ov{position:fixed;inset:0;background:rgba(59,47,42,.85);display:flex;align-items:center;justify-content:center;z-index:200;}
-.modal-box{background:var(--parchemin);border:1px solid var(--dorure);padding:36px;max-width:400px;width:90%;display:flex;flex-direction:column;gap:18px;}
-.modal-t{font-family:var(--ft);font-size:1.5rem;font-weight:400;color:var(--bordeaux);font-style:italic;text-align:center;}
-.modal-s{font-family:var(--fs);font-size:.8rem;font-style:italic;color:var(--brun);text-align:center;line-height:1.6;opacity:.75;}
 ::-webkit-scrollbar{width:3px;}
 ::-webkit-scrollbar-thumb{background:rgba(122,62,69,.22);border-radius:2px;}
+@media (max-width: 820px){.grid{grid-template-columns:1fr}.left{border-right:none;border-bottom:1px solid rgba(201,168,76,.22)}header{padding:14px 18px}.right{padding:22px 18px}.nav{flex-direction:column}.nb{text-align:left}}
 </style>
 </head>
 <body>
@@ -181,15 +178,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--bordeaux);}
       </div>
     </div>
   </main>
-</div>
-
-<div class="modal-ov" id="modal">
-  <div class="modal-box">
-    <div class="modal-t">AnimaKode · Oracle</div>
-    <div class="modal-s">Entre ta clé API Anthropic pour activer le générateur.</div>
-    <input type="password" id="cle-input" placeholder="sk-ant-..." />
-    <button class="btn" onclick="validerCle()">✦  Activer</button>
-  </div>
 </div>
 
 <script>
@@ -325,26 +313,43 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.sb').forEach(x => x.classList.remove('on'));
     b.classList.add('on');
   });
-  const cle = sessionStorage.getItem('ak_key');
-  if (cle) document.getElementById('modal').style.display = 'none';
 });
 
-function validerCle() {
-  const c = document.getElementById('cle-input').value.trim();
-  if (!c.startsWith('sk-')) { alert('Clé invalide'); return; }
-  sessionStorage.setItem('ak_key', c);
-  document.getElementById('modal').style.display = 'none';
-}
-
 async function apiCall(prompt, maxTokens) {
-  const cle = sessionStorage.getItem('ak_key');
   const r = await fetch('/api/oracle', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: maxTokens, system: SYS, messages: [{ role: 'user', content: prompt }] })
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: maxTokens,
+      system: SYS,
+      messages: [{ role: 'user', content: prompt }]
+    })
   });
-  const d = await r.json();
-  if (d.error) throw new Error(d.error.message);
+
+  const text = await r.text();
+
+  let d;
+  try {
+    d = JSON.parse(text);
+  } catch (e) {
+    throw new Error(
+      "La fonction Netlify n'a pas renvoyé du JSON. Elle a renvoyé :\n" +
+      text.slice(0, 500)
+    );
+  }
+
+  if (!r.ok) {
+    throw new Error(d.error?.message || 'Erreur serveur Netlify');
+  }
+
+  if (d.error) {
+    throw new Error(d.error.message);
+  }
+
   return d.content?.[0]?.text || '';
 }
 
@@ -361,7 +366,7 @@ function blocHTML(key, titre, txt) {
       <button class="act" onclick="regen('${key}')">↺</button>
     </div></div>
     <div class="sr">◇</div>
-    <div class="oracle" id="t-${key}">${txt}</div>
+    <div class="oracle" id="t-${key}">${escapeHTML(txt)}</div>
   </div>`;
 }
 
@@ -379,7 +384,7 @@ async function generer() {
     document.getElementById('resultats').innerHTML = blocHTML(S.section, cfg.titre, txt);
     markDone(S.section);
   } catch(e) {
-    document.getElementById('resultats').innerHTML = `<div class="err">Perturbation — ${e.message}</div>`;
+    document.getElementById('resultats').innerHTML = `<div class="err">Perturbation — ${escapeHTML(e.message)}</div>`;
   }
   btn.disabled = false;
 }
@@ -405,7 +410,7 @@ async function genIII() {
       const txt = await apiCall(prompt, cfg.tok);
       S.res[key] = txt;
     } catch(e) {
-      document.getElementById('resultats').innerHTML = `<div class="err">Perturbation — ${e.message}</div>`;
+      document.getElementById('resultats').innerHTML = `<div class="err">Perturbation — ${escapeHTML(e.message)}</div>`;
       btn.disabled = false;
       return;
     }
@@ -435,7 +440,7 @@ async function regen(key) {
     S.res[key] = txt;
     if (el) el.outerHTML = blocHTML(key, cfg.titre, txt);
   } catch(e) {
-    if (el) el.innerHTML = `<div class="err">Perturbation — ${e.message}</div>`;
+    if (el) el.innerHTML = `<div class="err">Perturbation — ${escapeHTML(e.message)}</div>`;
   }
 }
 
@@ -449,11 +454,11 @@ function toggleEdit(key) {
   if (!el) return;
   if (el.tagName === 'DIV') {
     const v = el.innerText;
-    el.outerHTML = `<textarea class="edit" id="t-${key}" onblur="saveEdit('${key}', this.value)">${v}</textarea>`;
+    el.outerHTML = `<textarea class="edit" id="t-${key}" onblur="saveEdit('${key}', this.value)">${escapeHTML(v)}</textarea>`;
   } else {
     const v = el.value;
     S.res[key] = v;
-    el.outerHTML = `<div class="oracle" id="t-${key}">${v}</div>`;
+    el.outerHTML = `<div class="oracle" id="t-${key}">${escapeHTML(v)}</div>`;
   }
 }
 
@@ -469,6 +474,15 @@ async function copier(key) {
   ta.focus(); ta.select();
   document.execCommand('copy');
   document.body.removeChild(ta);
+}
+
+function escapeHTML(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
 }
 </script>
 </body>
